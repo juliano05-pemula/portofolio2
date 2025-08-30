@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Saya</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
+  <style>
+    /* ========== CSS ========== */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: #0f2027;
+      color: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.5s, color 0.5s;
+    }
+    .highlight { color: #00e6e6; }
+
+    /* Particles */
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      top: 0; left: 0;
+    }
+
+    /* Header */
+    header {
+      position: fixed; top: 0; left: 0;
+      width: 100%; background: rgba(0,0,0,0.5);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 50px; z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+    header h1 { font-size: 22px; letter-spacing: 2px; }
+    nav a {
+      margin-left: 20px; color: #fff; text-decoration: none;
+      transition: 0.3s;
+    }
+    nav a:hover { color: #00e6e6; }
+    #toggle-theme {
+      background: none; border: none; color: #fff;
+      font-size: 20px; cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh; display: flex; justify-content: center;
+      align-items: center; text-align: center; padding: 0 20px;
+    }
+    .hero h2 { font-size: 45px; animation: fadeInDown 1s ease; }
+    .hero p { margin: 15px 0; font-size: 18px; color: #ccc; animation: fadeInUp 1.5s ease; }
+    .btn {
+      display: inline-block; padding: 12px 25px; margin-top: 10px;
+      border-radius: 30px; border: 2px solid #00e6e6;
+      color: #00e6e6; text-decoration: none; transition: 0.3s;
+    }
+    .btn:hover { background: #00e6e6; color: #111; }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* About */
+    .about {
+      display: flex; gap: 40px; align-items: center;
+      flex-wrap: wrap; padding: 100px 50px;
+    }
+    .about img {
+      width: 250px; border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+      transition: transform 0.3s;
+    }
+    .about img:hover { transform: scale(1.05); }
+    .about-text { max-width: 600px; }
+    .about-text h3 { font-size: 28px; margin-bottom: 15px; }
+    .about-text p { color: #ccc; }
+
+   /* Kotak Card Project */
+.card {
+  display: block;
+  background: #1e1e2f;   /* warna kotak */
+  color: white;          /* warna teks */
+  text-decoration: none; /* hilangin underline */
+  padding: 20px;
+  border-radius: 12px;   /* sudut melengkung */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* bayangan */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek Hover */
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      padding: 20px; border-radius: 15px;
+      transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      background: rgba(255,255,255,0.2);
+      box-shadow: 0 10px 25px rgba(0,230,230,0.4);
+    }
+    .card h4 { margin-bottom: 10px; font-size: 20px; text-align: justify; }
+    .card p { color: #ddd; font-size: 14px; }
+
+    /* Contact */
+    .contact { padding: 100px 50px; text-align: center; }
+    .contact .btn { margin: 10px; }
+
+    /* Footer */
+    footer {
+      background: rgba(0,0,0,0.8);
+      text-align: center; padding: 20px;
+    }
+
+    /* Dark Mode */
+    body.dark {
+      background: #f9f9f9; color: #111;
+    }
+    body.dark nav a, body.dark header h1, body.dark #toggle-theme {
+      color: #111;
+    }
+    body.dark .highlight { color: #007777; }
+    body.dark .btn { border-color: #111; color: #111; }
+    body.dark .btn:hover { background: #111; color: #fff; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .about, .projects, .contact {
+        padding: 60px 20px;
+      }
+      header {
+        padding: 10px 20px;
+      }
+      .hero h2 {
+        font-size: 30px;
+      }
+    }
+
+    .h4{
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  
+<div id="particles-js"></div>
+
+<!-- Script Particles.js -->
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+particlesJS("particles-js", {
+  "particles": {
+    "number": {
+      "value": 120,       // jumlah partikel (banyak kayak bintang)
+      "density": { "enable": true, "value_area": 800 }
+    },
+    "color": { "value": "#00f7ff" },  // warna neon biru
+    "shape": { "type": "circle" },    // bentuk bulat kayak bintang
+    "opacity": {
+      "value": 0.7,        // transparansi partikel
+      "random": true,      // bikin opacity random biar kedip-kedip
+    },
+    "size": {
+      "value": 3,
+      "random": true       // ukuran random biar kayak bintang
+    },
+    "line_linked": {
+      "enable": true,      // partikel bisa nyambung pake garis
+      "distance": 150,
+      "color": "#00f7ff",  // garis juga neon biru
+      "opacity": 0.4,
+      "width": 1
+    },
+    "move": {
+      "enable": true,
+      "speed": 1.5,        // kecepatan gerak
+      "direction": "none",
+      "random": true,
+      "straight": false,
+      "out_mode": "out",
+    }
+  },
+  "interactivity": {
+    "detect_on": "canvas",
+    "events": {
+      "onhover": { "enable": true, "mode": "repulse" }, // partikel menjauh kalau mouse deket
+      "onclick": { "enable": true, "mode": "push" },    // kalau diklik, munculin partikel baru
+    },
+    "modes": {
+      "repulse": { "distance": 100, "duration": 0.4 },
+      "push": { "particles_nb": 4 }
+    }
+  },
+  "retina_detect": true
+});
+
+alert("hiiii selamat dsatang di portofolio ku!")
+</script>
+
+
+  <!-- Header -->
+  <header>
+    <h1>Portfolio<span class="highlight">Arfan</span></h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="toggle-theme">☀️</button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <h2>Hi, Saya <span class="highlight">Arfan</span></h2>
+      <p>Pelajar RPL yang tertarik di <span class="highlight">Cyber Security</span> & <span class="highlight">Web Development</span></p>
+      <a href="#projects" class="btn">Lihat Project</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <img src="foto saya.jpg" alt="Foto Saya">
+    <div class="about-text">
+      <h3>Tentang Saya</h3>
+      <p>Saya adalah pelajar kelas 10 jurusan RPL yang sedang mendalami <span class="highlight">bahasa pemogran javascript , php</span>, <span class="highlight"></span>, dan <span class="highlight"> tertarik bikin Website</span>. Portfolio ini adalah salah satu projek pembelajaran saya.</p>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <div id="projects" class="projects">
+  <div class="project-grid">
+    <a href="kalkulator.html" class="card">
+      <h4>Kalkulator Sederhana</h4>
+      <p>Project pertama saya, kalkulator menggunakan HTML, CSS, dan JavaScript dasar.</p>
+    </a>
+  </div>
+</div>
+
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h3>Hubungi Saya</h3>
+    <a href="https://google.com" class="btn">gulugulu</a>
+    <a href="https://github.com/juliano05-pemula" target="_blank" class="btn">GitHub</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Arfan. Dibuat dengan ❤️</p>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script>
+    /* Toggle Dark / Light */
+    const toggleBtn = document.getElementById("toggle-theme");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent = document.body.classList.contains("dark") ? "🌙" : "☀️";
+    });
+
+    /* Particles.js Config */
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 80 },
+        size: { value: 3 },
+        move: { speed: 2 },
+        line_linked: { enable: true, distance: 150, color: "#00e6e6" }
+      }
+    });
+  </script>
+</body>
+</html>
